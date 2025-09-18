@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>¿Quieres ser mi novia?</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-color: #001f3f; /* Azul marino */
+      font-family: "Comic Sans MS", cursive;
+      overflow: hidden;
+    }
+
+    .container {
+      position: relative;
+      background: #a7c7e7; /* Azul pastel */
+      padding: 20px;
+      border-radius: 15px;
+      text-align: center;
+      max-width: 600px;
+      z-index: 1;
+    }
+
+    h1 {
+      font-size: 2rem;
+    }
+
+    .buttons {
+      margin-top: 20px;
+    }
+
+    button {
+      background: #fff;
+      border: none;
+      padding: 10px 20px;
+      font-size: 1rem;
+      margin: 10px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    button:hover {
+      transform: scale(1.1);
+    }
+
+    .falling {
+      position: absolute;
+      font-size: 2rem;
+      animation: fall 3s linear forwards;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(-10vh); opacity: 1; }
+      100% { transform: translateY(100vh); opacity: 0; }
+    }
+
+    .heart-grow {
+      font-size: 3rem;
+      animation: grow 2s forwards;
+      margin-top: 20px;
+    }
+
+    @keyframes grow {
+      0% { transform: scale(1); opacity: 1; }
+      100% { transform: scale(5); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container" id="main">
+    <h1>¿Quieres ser mi novia?</h1>
+    <div class="buttons">
+      <button onclick="respuesta('si')">Sí 💖</button>
+      <button onclick="respuesta('no')">No 😢</button>
+    </div>
+  </div>
+
+  <script>
+    function respuesta(opcion) {
+      const main = document.getElementById("main");
+      main.innerHTML = ""; 
+
+      let mensaje = "";
+      if (opcion === "si") {
+        mensaje = `Desde el día que te conocí fue muy extraño como me dijiste, literalmente no sé cómo nos volvimos cercanos o de por sí cómo empezamos a hablar tanto, nunca había hablado tanto con alguien, ni con mi familia XD. 
+        LO QUE LE QUIERO DECIR ES que la QUIERO, la AMO y es LO MEJOR QUE PASÓ EN MI CORTA VIDA y quiero pasar el resto con usted, al parecer diosito nos jugó una mala pasada con la distancia pero yo sé que en algún momento nos juntará, lo vuelvo a decir TE AMO MUCHO.`;
+        caer("❤️");
+        crecer("❤️");
+      } else {
+        mensaje = `Entiendo tu decisión, te soy sincero por más que no lo seamos novios siempre te seguiré queriendo, no importa qué pase o qué me hagas, fuiste una persona muy especial para mí y no te podría odiar nunca. 
+        Si la decisión que tomaste para ti fue buena, yo sé que esa decisión es la mejor. 
+        Al final solo quiero agradecerle por todo lo que me hizo pasar y siempre le diré que TE AMO MUCHO.`;
+        caer("😢");
+        crecer("😢");
+      }
+
+      const texto = document.createElement("p");
+      texto.textContent = mensaje;
+      main.appendChild(texto);
+    }
+
+    function caer(icono) {
+      for (let i = 0; i < 20; i++) {
+        const elem = document.createElement("div");
+        elem.classList.add("falling");
+        elem.textContent = icono;
+        elem.style.left = Math.random() * 100 + "vw";
+        elem.style.animationDuration = (2 + Math.random() * 3) + "s";
+        document.body.appendChild(elem);
+
+        setTimeout(() => elem.remove(), 3000);
+      }
+    }
+
+    function crecer(icono) {
+      const big = document.createElement("div");
+      big.classList.add("heart-grow");
+      big.textContent = icono;
+      document.getElementById("main").appendChild(big);
+
+      setTimeout(() => big.remove(), 2000);
+    }
+  </script>
+</body>
+</html>
